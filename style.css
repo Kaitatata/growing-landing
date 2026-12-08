@@ -1,0 +1,877 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background-color: #0f172a;
+  color: #f8fafc;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.landing-container {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Общие стили секций под темный макет (добавлен .services) */
+.hero, .about, .services, .statistics {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.hero-header {
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  color: #94a3b8;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.hero-content-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 1.25rem;
+}
+
+.hero-card {
+  max-height: auto;
+  background-color: #1e1b4b;
+  border: 1px solid #312e81;
+  border-radius: 12px;
+  padding: 10px 10px;
+  color: #a78bfa;
+  font-weight: 500;
+}
+
+.hero-card img {
+  width: 100%;
+  height: auto;
+  max-height: 100px;
+  border-radius: 2px;
+}
+
+/* Секция About */
+.about-title {
+  font-size: 1.25rem;
+  margin-bottom: 16px;
+}
+
+.about-panel {
+  background-color: #0f172a;
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #cbd5e1;
+}
+
+/* 9.10 Стили для списка и бейджей навыков */
+#skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.skill {
+  background-color: #1e1b4b;
+  border: 1px solid #312e81;
+  color: #a78bfa;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* 9.13 & 9.14 Стили для сетки и карточек услуг */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.service-card {
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.service-icon {
+  font-size: 1.4rem;
+  color: #a78bfa;
+}
+
+.card-number {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #94a3b8;
+  justify-self: end;
+}
+
+.service-card h3 {
+  grid-column: 1 / -1;
+  font-size: 1.1rem;
+  color: #f8fafc;
+}
+
+.service-card p {
+  grid-column: 1 / -1;
+  font-size: 0.9rem;
+  color: #94a3b8;
+  line-height: 1.4;
+}
+
+.card-arrow {
+  grid-column: 2;
+  justify-self: end;
+  color: #fbbf24;
+  font-weight: bold;
+}
+
+/* Секция Statistics */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.stat-card {
+  background-color: #0f172a;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stat-line {
+  width: 30px;
+  height: 3px;
+  background-color: #fbbf24;
+  border-radius: 2px;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #f8fafc;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+/* Стили для элементов из ЛР №8 */
+#developer-position {
+  color: #a78bfa;
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+#developer-city,
+#developer-email {
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+#developer-availability {
+  color: #4ade80;
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+  .hero-content-wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .stats-grid,
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+/* === ЛАБОРАТОРНАЯ РАБОТА №11 === */
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.hero-top .hero-header {
+  margin-bottom: 0;
+}
+
+.theme-toggle {
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  color: #f8fafc;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+.theme-toggle:hover {
+  border-color: #a78bfa;
+}
+
+/* Светлая тема (когда у body убран класс .dark) */
+body:not(.dark) {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+body:not(.dark) .hero,
+body:not(.dark) .about,
+body:not(.dark) .services,
+body:not(.dark) .statistics,
+body:not(.dark) .faq-section,
+body:not(.dark) .reviews-section {
+  background-color: #ffffff;
+  border-color: #cbd5e1;
+}
+
+body:not(.dark) .about-panel,
+body:not(.dark) .service-card,
+body:not(.dark) .stat-card,
+body:not(.dark) .faq-item,
+body:not(.dark) .review-card,
+body:not(.dark) .theme-toggle {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+  color: #1e293b;
+}
+
+body:not(.dark) .service-card h3,
+body:not(.dark) .stat-value,
+body:not(.dark) .faq-question {
+  color: #0f172a;
+}
+
+body:not(.dark) .about-panel,
+body:not(.dark) .service-card p,
+body:not(.dark) .faq-answer {
+  color: #475569;
+}
+
+.faq-section, .reviews-section {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.faq-question {
+  width: 100%;
+  background: none;
+  border: none;
+  color: #f8fafc;
+  padding: 16px 20px;
+  font-size: 1rem;
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  text-align: left;
+}
+
+.faq-icon {
+  color: #a78bfa;
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.faq-answer {
+  display: none;
+  padding: 0 20px 16px 20px;
+  color: #94a3b8;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.faq-item.active .faq-answer {
+  display: block;
+}
+
+.review-card {
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.review-rating {
+  color: #fbbf24;
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+}
+
+.review-text {
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.review-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #334155;
+  padding-top: 16px;
+}
+
+.review-author {
+  font-weight: 600;
+  color: #a78bfa;
+}
+
+.slider-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.slider-prev, .slider-next {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  color: #f8fafc;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.slider-prev:hover, .slider-next:hover {
+  border-color: #a78bfa;
+}
+
+.slider-counter {
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+/* === ЛАБОРАТОРНАЯ РАБОТА №12 === */
+.portfolio-section {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.portfolio-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.category {
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  color: #cbd5e1;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.category:hover {
+  border-color: #a78bfa;
+}
+
+.category.active {
+  background-color: #a78bfa;
+  border-color: #a78bfa;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.select-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.select-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+.select-filters select {
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  color: #f8fafc;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.portfolio-count {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  margin-bottom: 16px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.project-card {
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-bottom: 1px solid #334155;
+}
+
+.project-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.project-title {
+  font-size: 1.1rem;
+  color: #f8fafc;
+}
+
+.project-desc {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  line-height: 1.4;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.project-tag {
+  background-color: #1e1b4b;
+  border: 1px solid #312e81;
+  color: #a78bfa;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+}
+
+.project-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  border-top: 1px solid #334155;
+  padding-top: 10px;
+}
+
+.project-rating {
+  color: #fbbf24;
+  font-weight: 600;
+}
+
+.empty-state {
+  background-color: #0f172a;
+  border: 1px dashed #334155;
+  border-radius: 12px;
+  padding: 32px 20px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+.portfolio-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.show-more-btn {
+  background-color: #1e1b4b;
+  border: 1px solid #312e81;
+  color: #a78bfa;
+  padding: 10px 24px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.show-more-btn:hover {
+  border-color: #a78bfa;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Светлая тема для ЛР №12 */
+body:not(.dark) .portfolio-section {
+  background-color: #ffffff;
+  border-color: #cbd5e1;
+}
+
+body:not(.dark) .category,
+body:not(.dark) .select-filters select,
+body:not(.dark) .project-card,
+body:not(.dark) .empty-state {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+  color: #1e293b;
+}
+
+body:not(.dark) .category.active {
+  background-color: #7c3aed;
+  border-color: #7c3aed;
+  color: #ffffff;
+}
+
+body:not(.dark) .project-title {
+  color: #0f172a;
+}
+
+body:not(.dark) .project-desc {
+  color: #475569;
+}
+
+body:not(.dark) .project-meta {
+  border-top-color: #cbd5e1;
+  color: #334155;
+}
+
+@media (max-width: 768px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* === ЛАБОРАТОРНАЯ РАБОТА №13 === */
+
+/* Поиск проектов */
+.portfolio-search {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.search-label {
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+.search-input-group {
+  display: flex;
+  gap: 10px;
+}
+
+.search-input-group input {
+  flex: 1;
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  color: #f8fafc;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+
+.search-input-group input:focus {
+  outline: none;
+  border-color: #a78bfa;
+}
+
+.clear-search-btn {
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  color: #cbd5e1;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.clear-search-btn:hover {
+  border-color: #a78bfa;
+  color: #a78bfa;
+}
+
+/* Кнопка «Заказать» в карточках услуг */
+.order-service-btn {
+  grid-column: 1;
+  justify-self: start;
+  background-color: #1e1b4b;
+  border: 1px solid #312e81;
+  color: #a78bfa;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.order-service-btn:hover {
+  background-color: #a78bfa;
+  color: #0f172a;
+}
+
+/* Секция формы обратной связи */
+.contact-section {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  font-weight: 500;
+}
+
+.textarea-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.char-counter {
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form input[type="tel"],
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  background-color: #0f172a;
+  border: 1.5px solid #334155;
+  color: #f8fafc;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: #a78bfa;
+}
+
+/* Состояния валидации */
+.contact-form input.invalid,
+.contact-form select.invalid,
+.contact-form textarea.invalid {
+  border-color: #f87171;
+}
+
+.contact-form input.valid,
+.contact-form select.valid,
+.contact-form textarea.valid {
+  border-color: #4ade80;
+}
+
+.error-message {
+  color: #f87171;
+  font-size: 0.82rem;
+  min-height: 16px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #a78bfa;
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"].invalid {
+  outline: 2px solid #f87171;
+  outline-offset: 2px;
+}
+
+.submit-btn {
+  align-self: flex-start;
+  background-color: #a78bfa;
+  border: none;
+  color: #0f172a;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background-color: #c4b5fd;
+}
+
+.form-status {
+  font-size: 0.92rem;
+  color: #4ade80;
+  font-weight: 500;
+}
+
+/* Светлая тема для ЛР №13 */
+body:not(.dark) .contact-section {
+  background-color: #ffffff;
+  border-color: #cbd5e1;
+}
+
+body:not(.dark) .search-input-group input,
+body:not(.dark) .clear-search-btn,
+body:not(.dark) .contact-form input[type="text"],
+body:not(.dark) .contact-form input[type="email"],
+body:not(.dark) .contact-form input[type="tel"],
+body:not(.dark) .contact-form select,
+body:not(.dark) .contact-form textarea {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+body:not(.dark) .form-group label,
+body:not(.dark) .checkbox-label {
+  color: #1e293b;
+}
+
+body:not(.dark) .error-message {
+  color: #dc2626;
+}
+
+body:not(.dark) .form-status {
+  color: #16a34a;
+}
+
+body:not(.dark) .contact-form input.invalid,
+body:not(.dark) .contact-form select.invalid,
+body:not(.dark) .contact-form textarea.invalid {
+  border-color: #dc2626;
+}
+
+body:not(.dark) .contact-form input.valid,
+body:not(.dark) .contact-form select.valid,
+body:not(.dark) .contact-form textarea.valid {
+  border-color: #16a34a;
+}
+
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .search-input-group {
+    flex-direction: column;
+  }
+
+  .submit-btn {
+    width: 100%;
+  }
+}
