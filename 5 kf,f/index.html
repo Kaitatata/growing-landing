@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Адаптивный сайт | CodeSite</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <a href="#" class="logo">CodeSite</a>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="burger">☰</label>
+            <nav class="nav">
+                <a href="#">Главная</a>
+                <a href="#">Курсы</a>
+                <a href="#">О нас</a>
+                <a href="#">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="layout">
+            <main class="content">
+                <section class="hero">
+                    <h1>Изучайте веб-разработку</h1>
+                    <p>Создавайте современные адаптивные сайты, используя передовые технологии CSS Grid, Flexbox и принципы Mobile First.</p>
+                    <img src="banner.jpg" alt="Баннер" class="responsive-img">
+                </section>
+
+                <section>
+                    <h2>Популярные курсы</h2>
+                    <div class="cards-grid">
+                        <article class="card">
+                            <h3>HTML & CSS</h3>
+                            <p>Основы создания красивых и структурированных страниц.</p>
+                        </article>
+                        <article class="card">
+                            <h3>JavaScript</h3>
+                            <p>Интерактивность, алгоритмы и логика веб-приложений.</p>
+                        </article>
+                        <article class="card">
+                            <h3>Responsive Design</h3>
+                            <p>Адаптация интерфейсов под любые мобильные устройства.</p>
+                        </article>
+                        <article class="card">
+                            <h3>CSS Grid & Flexbox</h3>
+                            <p>Продвинутые технологии современного макетирования.</p>
+                        </article>
+                    </div>
+                </section>
+            </main>
+
+            <aside class="sidebar">
+                <h3>Категории</h3>
+                <ul>
+                    <li><a href="#">Веб-разработка</a></li>
+                    <li><a href="#">UI/UX Дизайн</a></li>
+                    <li><a href="#">Фронтенд</a></li>
+                </ul>
+                <div class="sidebar-widget">
+                    <h4>Полезный совет</h4>
+                    <p>Всегда проверяйте вёрстку на экранах от 375px в инструментах разработчика (DevTools).</p>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 CodeSite. Все права защищены.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
