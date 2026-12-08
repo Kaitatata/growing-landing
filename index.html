@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Growing Landing — Портфолио</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dark">
+  <main class="landing-container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-top">
+        <div class="hero-header">GROWING LANDING / HERO</div>
+        <button type="button" class="theme-toggle" aria-label="Переключить на светлую тему" aria-pressed="true">☀️</button>
+      </div>
+
+      <div class="hero-content-wrapper">
+        <div class="hero-text">
+          <h1 id="developer-name">Привет! Я начинающий веб-разработчик</h1>
+          <p id="developer-position">Frontend Developer</p>
+          <p>Создаю сайты, которые впечатляют.</p>
+          <p id="developer-availability">Открыт к новым проектам</p>
+        </div>
+
+        <div class="hero-card">
+          <img src="IMG_20261110_101733_855.jpg" alt="Моя аватарка в телеграмм" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="hero-header">GROWING LANDING / ABOUT</div>
+      <h2 class="about-title">Люблю превращать идеи в интерфейсы.</h2>
+      <div class="about-panel">
+        <p>Учусь через практику</p>
+        <p id="developer-city">Город: Бишкек</p>
+        <p id="developer-email">Email: lolodzhek0@gmail.com</p>
+        <div id="skills-list"></div>
+      </div>
+    </section>
+
+    <!-- 02 / SERVICES -->
+    <section class="services" id="services">
+      <div class="hero-header">02 / ЧЕМ ЗАНИМАЮСЬ</div>
+      <h2 class="about-title">Что я могу создать.</h2>
+      <div id="services-list" class="cards"></div>
+    </section>
+
+    <!-- ЛАБОРАТОРНАЯ РАБОТА №12: МОИ ПРОЕКТЫ -->
+    <section class="portfolio-section" id="portfolio">
+      <div class="hero-header">02.5 / ПОРТФОЛИО</div>
+      <h2 class="about-title">Мои проекты</h2>
+
+      <div class="portfolio-search">
+  <label for="project-search" class="search-label">Поиск проектов:</label>
+  <div class="search-input-group">
+    <input
+      type="search"
+      id="project-search"
+      name="project-search"
+      placeholder="Название, описание или технология (например, React)..."
+    />
+    <button type="button" id="clear-search" class="clear-search-btn" aria-label="Очистить поиск">
+      Очистить
+    </button>
+  </div>
+</div>
+
+
+      <div class="portfolio-controls">
+        <div class="category-filters" role="group" aria-label="Фильтр по категориям">
+          <button type="button" class="category active" data-category="all">Все</button>
+          <button type="button" class="category" data-category="landing">Лендинги</button>
+          <button type="button" class="category" data-category="shop">Магазины</button>
+          <button type="button" class="category" data-category="app">Приложения</button>
+        </div>
+
+        <div class="select-filters">
+          <label class="select-label">
+            Технология:
+            <select id="tech">
+              <option value="all">Все технологии</option>
+              <option value="HTML">HTML</option>
+              <option value="CSS">CSS</option>
+              <option value="JavaScript">JavaScript</option>
+              <option value="React">React</option>
+            </select>
+          </label>
+
+          <label class="select-label">
+            Сортировка:
+            <select id="sort">
+              <option value="default">По умолчанию</option>
+              <option value="title-asc">Название (A–Z)</option>
+              <option value="title-desc">Название (Z–A)</option>
+              <option value="rating-desc">По рейтингу (высокий)</option>
+              <option value="year-desc">По году (сначала новые)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <p id="count" class="portfolio-count">Найдено 12 из 12 проектов. Показано 4</p>
+
+      <div id="projects-list" class="projects-grid"></div>
+
+      <div id="empty-state" class="empty-state hidden">
+        По выбранным фильтрам проектов не найдено. Попробуйте изменить категорию или технологию.
+      </div>
+
+      <div class="portfolio-actions">
+        <button type="button" id="show-more" class="show-more-btn">Показать ещё</button>
+      </div>
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="statistics" id="statistics">
+      <div class="hero-header">GROWING LANDING / STATISTICS</div>
+      <h2 class="about-title">Мой путь в цифрах</h2>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-line"></div>
+          <div class="stat-value" id="stat-projects">—</div>
+          <div class="stat-label">Проектов</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-line"></div>
+          <div class="stat-value" id="stat-experience">—</div>
+          <div class="stat-label">Месяцев обучения</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-line"></div>
+          <div class="stat-value" id="skills-count">—</div>
+          <div class="stat-label">Навыков</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / FAQ -->
+    <section class="faq-section" id="faq">
+      <div class="hero-header">03 / ЧАСТЫЕ ВОПРОСЫ</div>
+      <h2 class="about-title">FAQ</h2>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>Какие технологии вы используете в работе?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            В разработке я использую семантический HTML5, современный CSS3 (Flexbox, Grid), чистый JavaScript (ES6+), а также Git и Figma.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>Сколько времени занимает создание лендинга?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            В среднем разработка адаптивного одностраничного сайта занимает от 3 до 7 дней в зависимости от сложности анимаций и объёма контента.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>Адаптируете ли вы сайты под мобильные устройства?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Да, все интерфейсы корректно отображаются на смартфонах, планшетах и широкоформатных мониторах.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / REVIEWS -->
+    <section class="reviews-section" id="reviews">
+      <div class="hero-header">04 / ОТЗЫВЫ</div>
+      <h2 class="about-title">Что говорят о моей работе</h2>
+<section class="contact-section" id="contact">
+  <div class="hero-header">05 / КОНТАКТЫ</div>
+  <h2 class="about-title">Обсудить проект</h2>
+
+  <form id="contact-form" class="contact-form" novalidate>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="name">Имя *</label>
+        <input type="text" id="name" name="name" placeholder="Например: Айбек или Анна-Мария" required />
+        <small id="name-error" class="error-message" aria-live="polite"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" placeholder="student@example.com" required />
+        <small id="email-error" class="error-message" aria-live="polite"></small>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="phone">Телефон *</label>
+        <input type="tel" id="phone" name="phone" placeholder="+996 (700) 123-456" required />
+        <small id="phone-error" class="error-message" aria-live="polite"></small>
+      </div>
+
+      <div class="form-group">
+        <label for="service">Услуга *</label>
+        <select id="service" name="service" required>
+          <option value="">— Выберите услугу —</option>
+          <option value="landing">Лендинги</option>
+          <option value="adaptive">Адаптивная вёрстка</option>
+          <option value="interactive">Интерактивность</option>
+          <option value="webapp">Веб-приложения</option>
+        </select>
+        <small id="service-error" class="error-message" aria-live="polite"></small>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <div class="textarea-header">
+        <label for="message">Сообщение *</label>
+        <span id="message-counter" class="char-counter">0 / 500</span>
+      </div>
+      <textarea
+        id="message"
+        name="message"
+        rows="4"
+        maxlength="500"
+        placeholder="Опишите задачу (от 10 до 500 символов)..."
+        required
+      ></textarea>
+      <small id="message-error" class="error-message" aria-live="polite"></small>
+    </div>
+
+    <div class="form-group checkbox-group">
+      <label class="checkbox-label" for="agreement">
+        <input type="checkbox" id="agreement" name="agreement" required />
+        <span>Я согласен(на) на обработку данных (учебная форма) *</span>
+      </label>
+      <small id="agreement-error" class="error-message" aria-live="polite"></small>
+    </div>
+
+    <button type="submit" class="submit-btn">Отправить заявку</button>
+    <p id="form-status" class="form-status" aria-live="polite"></p>
+  </form>
+</section>
+
+      <div class="review-card">
+        <div class="review-rating" id="review-rating">★★★★★</div>
+        <p class="review-text" id="review-text">Текст учебного отзыва...</p>
+
+        <div class="review-footer">
+          <span class="review-author" id="review-author">Автор отзыва</span>
+
+          <div class="slider-controls">
+            <button type="button" class="slider-prev" aria-label="Предыдущий отзыв">←</button>
+            <span class="slider-counter" id="slider-counter">01 / 03</span>
+            <button type="button" class="slider-next" aria-label="Следующий отзыв">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
