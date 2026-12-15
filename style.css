@@ -639,6 +639,7 @@ body:not(.dark) .project-meta {
 }
 
 .search-input-group input {
+  min-width: 0;
   flex: 1;
   background-color: #0f172a;
   border: 1px solid #334155;
@@ -699,6 +700,24 @@ body:not(.dark) .project-meta {
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+.select-filters,
+.select-label {
+  min-width: 0;
+}
+
+.select-label select {
+  max-width: 100%;
+}
+
+@media (max-width: 480px) {
+  .select-filters,
+  .select-label,
+  .search-input-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }
 
 .form-row {

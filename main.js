@@ -18,8 +18,8 @@ const developer = {
   
   // Задание 4: Вложенный объект contacts
   contacts: {
-    email: "lolodzhek0@gmail.com",
-    phone: "+996707467544",
+    email: "student@example.com",
+    phone: "+996700000000", // Учебный номер, не для связи.
     city: "Бишкек"
   },
   // 9. Задание 2 и 3 
@@ -81,7 +81,7 @@ console.log("Новый стаж (месяцев):", developer.monthsLearning);
 
 // Задание 7: Добавление новых свойств
 developer.status = "Учусь";
-developer.contacts["telegram"] = "@kaitatata";
+developer.contacts["telegram"] = "@student_example";
 console.log("Статус:", developer.status);
 console.log("Telegram:", developer.contacts.telegram);
 
